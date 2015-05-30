@@ -78,7 +78,12 @@ Here are some examples.
 using namespace boost::filesystem;
 
 // convert image to vec_t
-void convert_image(const std::string& imagefilename, double scale, int w, int h, std::vector<vec_t>& data) {
+void convert_image(const std::string& imagefilename,
+                   double scale,
+                   int w,
+                   int h,
+                   std::vector<vec_t>& data)
+{
     auto img = cv::imread(imagefilename, cv::IMREAD_GRAYSCALE);
     if (img.data == nullptr) throw std::runtime_error("failed to open file");
 
@@ -86,15 +91,22 @@ void convert_image(const std::string& imagefilename, double scale, int w, int h,
     cv::resize(img, resized, cv::Size(w, h));
     vec_t d;
 
-    std::transform(resized.begin(), resized.end(), std::back_inserter(d), [=](uint8_t c) { return c * scale; });
+    std::transform(resized.begin(), resized.end(), std::back_inserter(d),
+                   [=](uint8_t c) { return c * scale; });
     data.push_back(d);
 }
 
 // convert all images found in directory to vec_t
-void convert_images(const std::string& directory, double scale, int w, int h, std::vector<vec_t>& data) {
+void convert_images(const std::string& directory,
+                    double scale,
+                    int w,
+                    int h,
+                    std::vector<vec_t>& data)
+{
     path dirpath(directory);
 
-    BOOST_FOREACH(const path& p, std::make_pair(directory_iterator(dirpath), directory_iterator())) {
+    BOOST_FOREACH(const path& p, 
+                  std::make_pair(directory_iterator(dirpath), directory_iterator())) {
         if (is_directory(p)) continue;
         convert_image(p.string(), scale, w, h, data);
     }
@@ -113,7 +125,11 @@ then you can use parse_mnist_images / parse_mnist_labels utilities in mnist_pars
 ```cpp
 #include "leveldb/db.h"
 
-void convert_leveldb(const std::string& dbname, double scale, std::vector<vec_t>& data, std::vector<label_t>& label) {
+void convert_leveldb(const std::string& dbname,
+                     double scale,
+                     std::vector<vec_t>& data,
+                     std::vector<label_t>& label)
+{
     leveldb::DB *db;
     leveldb::Options options;
     options.create_if_missing = false;
