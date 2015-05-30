@@ -1,1 +1,3 @@
-Welcome to the tiny-cnn wiki!
+index
+
+- [Data Format](https://github.com/nyanp/tiny-cnn/wiki/Data-Format)
