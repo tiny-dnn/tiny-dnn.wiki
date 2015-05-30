@@ -140,7 +140,8 @@ void convert_leveldb(const std::string& dbname,
         const char* src = it->value().data();
         size_t sz = it->value().size();
         vec_t d;
-        std::transform(src, src + sz - 1, std::back_inserter(d), [=](char c){ return c * scale; });
+        std::transform(src, src + sz - 1, std::back_inserter(d),
+                       [=](char c){ return c * scale; });
         data.push_back(d);
         label.push_back(src[sz - 1]);
     }
