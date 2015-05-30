@@ -50,7 +50,7 @@ void classification() {
     std::vector<vec_t> data = { {0.1, 0.9}, {0.9, 0.1} };
     std::vector<label_t> labels = { 1, 0 };
 
-    mlp.train(data, labels);
+    mlp.train(data, labels); // T == label_t
 }
 
 void regression() {
@@ -59,7 +59,7 @@ void regression() {
     std::vector<vec_t> data = { { 0.1, 0.9 }, { 0.9, 0.1 } };
     std::vector<vec_t> target = { { 0.3, 0.2 }, { 1.0, 0.0 } };
 
-    mlp.train(data, target);
+    mlp.train(data, target); // T == vec_t
 }
 ```
 
