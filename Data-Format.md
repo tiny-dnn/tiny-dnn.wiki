@@ -2,6 +2,9 @@
 Tiny-cnn has following interfaces to train networks.
 
 ```cpp
+template<typename LossFunction, typename Optimizer>
+class network {
+    ...
     /**
      * training conv-net
      *
@@ -27,6 +30,8 @@ Tiny-cnn has following interfaces to train networks.
                const std::vector<T>& t,
                size_t batch_size = 1,
                int epoch = 1);
+    ...
+};
 ```
 
 "in" is array of input data, and "t" is array of training signal. Actual type of T depends on your task.
