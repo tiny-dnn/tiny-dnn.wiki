@@ -1,5 +1,5 @@
 # data/label format
-Tiny-cnn has following interface to train networks.
+Tiny-cnn has following interfaces to train networks.
 
 ```cpp
     /**
@@ -18,9 +18,15 @@ Tiny-cnn has following interface to train networks.
                int                       epoch,
                OnBatchEnumerate          on_batch_enumerate,
                OnEpochEnumerate          on_epoch_enumerate);
+
+    /**
+     * training conv-net without callback
+     **/
+    template<typename T>
+    void train(const std::vector<vec_t>& in, const std::vector<T>& t, size_t batch_size = 1, int epoch = 1);
 ```
 
-"in" is input data, and "t" is training signal. Actual type of T depends on your task.
+"in" is array of input data, and "t" is array of training signal. Actual type of T depends on your task.
 
 |task|T|
 |---|---|
@@ -49,7 +55,72 @@ void regression() {
 }
 ```
 
-If your input is image data, pixels should be organized by row-wise.
+If you want to train network by your original data, You have to convert your data to vec_t, i.e. std::vector\<double\>. If your input is image data, pixels should be organized by row-wise.
 
-# how to convert my data into these formats?
+# how to convert my data into vector?
+Here are some examples.
 
+### 1. using opencv (image file => vec_t)
+
+```cpp
+#include <opencv2/imgcodecs.hpp>
+#include <opencv2/imgproc.hpp>
+#include <boost/foreach.hpp>
+#include <boost/filesystem.hpp>
+using namespace boost::filesystem;
+
+// convert image to vec_t
+void convert_image(const std::string& imagefilename, double scale, int w, int h, std::vector<vec_t>& data) {
+    auto img = cv::imread(imagefilename, cv::IMREAD_GRAYSCALE);
+    if (img.data == nullptr) throw std::runtime_error("failed to open file");
+
+    cv::Mat_<uint8_t> resized;
+    cv::resize(img, resized, cv::Size(w, h));
+    vec_t d;
+
+    std::transform(resized.begin(), resized.end(), std::back_inserter(d), [=](uint8_t c) { return c * scale; });
+    data.push_back(d);
+}
+
+// convert all images found in directory to vec_t
+void convert_images(const std::string& directory, double scale, int w, int h, std::vector<vec_t>& data) {
+    path dirpath(directory);
+
+    BOOST_FOREACH(const path& p, std::make_pair(directory_iterator(dirpath), directory_iterator())) {
+        if (is_directory(p)) continue;
+        convert_image(p.string(), scale, w, h, data);
+    }
+}
+```
+
+### 2. using [mniten](https://github.com/nyanp/mnisten) (image file => idx format)
+mnisten is a library to convert image files to idx format.
+```
+mnisten -d my_image_files_directory_name -o my_prefix -s 32x32
+```
+then you can use parse_mnist_images / parse_mnist_labels utilities in mnist_parser.h
+
+### 3. using leveldb library (caffe format db => [vec_t, label_t])
+
+```cpp
+#include "leveldb/db.h"
+
+void convert_leveldb(const std::string& dbname, double scale, std::vector<vec_t>& data, std::vector<label_t>& label) {
+    leveldb::DB *db;
+    leveldb::Options options;
+    options.create_if_missing = false;
+    auto status = leveldb::DB::Open(options, dbname, &db);
+
+    leveldb::Iterator* it = db->NewIterator(leveldb::ReadOptions());
+    for (it->SeekToFirst(); it->Valid(); it->Next()) {
+        const char* src = it->value().data();
+        size_t sz = it->value().size();
+        vec_t d;
+        std::transform(src, src + sz - 1, std::back_inserter(d), [=](char c){ return c * scale; });
+        data.push_back(d);
+        label.push_back(src[sz - 1]);
+    }
+    delete it;
+    delete db;
+}
+```
