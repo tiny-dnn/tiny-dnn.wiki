@@ -113,6 +113,8 @@ void convert_images(const std::string& directory,
 }
 ```
 
+Another example can be found in [issue#16](https://github.com/nyanp/tiny-cnn/issues/16), which can treat color channels.
+
 ### 2. using [mniten](https://github.com/nyanp/mnisten) (image file => idx format)
 mnisten is a library to convert image files to idx format.
 ```
