@@ -23,7 +23,10 @@ Tiny-cnn has following interfaces to train networks.
      * training conv-net without callback
      **/
     template<typename T>
-    void train(const std::vector<vec_t>& in, const std::vector<T>& t, size_t batch_size = 1, int epoch = 1);
+    void train(const std::vector<vec_t>& in,
+               const std::vector<T>& t,
+               size_t batch_size = 1,
+               int epoch = 1);
 ```
 
 "in" is array of input data, and "t" is array of training signal. Actual type of T depends on your task.
