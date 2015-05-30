@@ -85,7 +85,7 @@ void convert_image(const std::string& imagefilename,
                    std::vector<vec_t>& data)
 {
     auto img = cv::imread(imagefilename, cv::IMREAD_GRAYSCALE);
-    if (img.data == nullptr) throw std::runtime_error("failed to open file");
+    if (img.data == nullptr) return; // cannot open, or it's not an image
 
     cv::Mat_<uint8_t> resized;
     cv::resize(img, resized, cv::Size(w, h));
