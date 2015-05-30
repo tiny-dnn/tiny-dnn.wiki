@@ -1,4 +1,4 @@
-# data/label format
+# interfaces
 Tiny-cnn has following interfaces to train networks.
 
 ```cpp
