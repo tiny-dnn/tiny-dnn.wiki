@@ -103,10 +103,10 @@ void convert_images(const std::string& directory,
                     int h,
                     std::vector<vec_t>& data)
 {
-    path dirpath(directory);
+    path dpath(directory);
 
     BOOST_FOREACH(const path& p, 
-                  std::make_pair(directory_iterator(dirpath), directory_iterator())) {
+                  std::make_pair(directory_iterator(dpath), directory_iterator())) {
         if (is_directory(p)) continue;
         convert_image(p.string(), scale, w, h, data);
     }
