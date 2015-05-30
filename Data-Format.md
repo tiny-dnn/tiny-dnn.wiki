@@ -122,7 +122,7 @@ mnisten -d my_image_files_directory_name -o my_prefix -s 32x32
 ```
 then you can use parse_mnist_images / parse_mnist_labels utilities in mnist_parser.h
 
-### 3. using leveldb library (caffe style => [vec_t, label_t])
+### 3. from levelDB (caffe style => [vec_t, label_t])
 [Caffe](https://github.com/BVLC/caffe/) supports levelDB data format. Following code can convert levelDB created by Caffe into data/label arrays.
 
 ```cpp
