@@ -7,12 +7,12 @@ Let's define the LeNet network. At first, you have to select loss-function and l
 ```cpp
 network<mse, adagrad> nn; // specify loss-function and learning strategy
 
-nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // C1 conv, 1@32x32-in, 6@28x28-out
-   << average_pooling_layer<tan_h>(28, 28, 6, 2) // S2 pool, 6@28x28-in, 6@14x14-out
-   << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // C3 conv, 6@14x14-in, 16@10x10-in
-   << average_pooling_layer<tan_h>(10, 10, 16, 2) // S4 pool, 16@10x10-in, 16@5x5-out
-   << convolutional_layer<tan_h>(5, 5, 5, 16, 120) // C5 conv, 16@5x5-in, 120@1x1-out
-   << fully_connected_layer<tan_h>(120, 10); // F6 full, 120-in, 10-out
+nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // C1, 1@32x32-in, 6@28x28-out
+   << average_pooling_layer<tan_h>(28, 28, 6, 2) // S2, 6@28x28-in, 6@14x14-out
+   << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // C3, 6@14x14-in, 16@10x10-in
+   << average_pooling_layer<tan_h>(10, 10, 16, 2) // S4, 16@10x10-in, 16@5x5-out
+   << convolutional_layer<tan_h>(5, 5, 5, 16, 120) // C5, 16@5x5-in, 120@1x1-out
+   << fully_connected_layer<tan_h>(120, 10); // F6, 120-in, 10-out
 ```
 
 # Loading Dataset
@@ -72,15 +72,14 @@ using namespace tiny_cnn;
 using namespace tiny_cnn::activation;
 
 void sample1_convnet(void) {
-    // construct LeNet-5 architecture
-    network<mse, adagrad> nn;
+    network<mse, adagrad> nn; // specify loss-function and learning strategy
 
-    nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // 32x32 in, 5x5 kernel, 1-6 fmaps conv
-       << average_pooling_layer<tan_h>(28, 28, 6, 2) // 28x28 in, 6 fmaps, 2x2 subsampling
-       << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // with connection-table
-       << average_pooling_layer<tan_h>(10, 10, 16, 2)
-       << convolutional_layer<tan_h>(5, 5, 5, 16, 120)
-       << fully_connected_layer<tan_h>(120, 10);
+    nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // C1, 1@32x32-in, 6@28x28-out
+       << average_pooling_layer<tan_h>(28, 28, 6, 2) // S2, 6@28x28-in, 6@14x14-out
+       << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // C3, 6@14x14-in, 16@10x10-in
+       << average_pooling_layer<tan_h>(10, 10, 16, 2) // S4, 16@10x10-in, 16@5x5-out
+       << convolutional_layer<tan_h>(5, 5, 5, 16, 120) // C5, 16@5x5-in, 120@1x1-out
+       << fully_connected_layer<tan_h>(120, 10); // F6, 120-in, 10-out
 
     std::cout << "load models..." << std::endl;
 
@@ -98,6 +97,7 @@ void sample1_convnet(void) {
     boost::progress_display disp(train_images.size());
     boost::timer t;
     int minibatch_size = 10;
+    int num_epochs = 30;
 
     nn.optimizer().alpha *= std::sqrt(minibatch_size);
 
@@ -116,7 +116,8 @@ void sample1_convnet(void) {
     };
     
     // training
-    nn.train(train_images, train_labels, minibatch_size, 20, on_enumerate_minibatch, on_enumerate_epoch);
+    nn.train(train_images, train_labels, minibatch_size, num_epochs,
+             on_enumerate_minibatch, on_enumerate_epoch);
 
     std::cout << "end training." << std::endl;
 
