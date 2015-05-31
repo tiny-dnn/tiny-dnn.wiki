@@ -38,7 +38,7 @@ class network {
 
 |task|T|
 |---|---|
-|classification|label_t (typedef of label_t)|
+|classification|label_t (typedef of size_t)|
 |regression|vec_t (typedef of std::vector\<double\>)|
 
 ```cpp
@@ -115,12 +115,12 @@ void convert_images(const std::string& directory,
 
 Another example can be found in [issue#16](https://github.com/nyanp/tiny-cnn/issues/16), which can treat color channels.
 
-### 2. using [mniten](https://github.com/nyanp/mnisten) (image file => idx format)
+### 2. using [mnisten](https://github.com/nyanp/mnisten) (image file => idx format)
 mnisten is a library to convert image files to idx format.
 ```
 mnisten -d my_image_files_directory_name -o my_prefix -s 32x32
 ```
-then you can use parse_mnist_images / parse_mnist_labels utilities in mnist_parser.h
+After generating idx files, you can use parse_mnist_images / parse_mnist_labels utilities in mnist_parser.h
 
 ### 3. from levelDB (caffe style => [vec_t, label_t])
 [Caffe](https://github.com/BVLC/caffe/) supports levelDB data format. Following code can convert levelDB created by Caffe into data/label arrays.
