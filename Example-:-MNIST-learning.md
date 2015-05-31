@@ -1,0 +1,130 @@
+# MNIST Digit Classification
+[MNIST](http://yann.lecun.com/exdb/mnist/) is well-known dataset of handwritten digits. We'll use [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like architecture for MNIST digits recognition task. LeNet-5 is proposed by Y.LeCun, which is known to work well on handwritten digit recognition. We replace LeNet-5's RBF layer with normal fully-connected layer, and delete connection table which introduce sparsity between S2-C3 layer.
+
+# Constructing Model
+Let's define the LeNet network. At first, you have to select loss-function and learning-algorithm by declaration of network class. Then, you can add layers from top to bottom by operator <<.
+
+```cpp
+network<mse, adagrad> nn; // specify loss-function and learning strategy
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // C1 conv, 1@32x32-in, 6@28x28-out
+   << average_pooling_layer<tan_h>(28, 28, 6, 2) // S2 pool, 6@28x28-in, 6@14x14-out
+   << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // C3 conv, 6@14x14-in, 16@10x10-in
+   << average_pooling_layer<tan_h>(10, 10, 16, 2) // S4 pool, 16@10x10-in, 16@5x5-out
+   << convolutional_layer<tan_h>(5, 5, 5, 16, 120) // C5 conv, 16@5x5-in, 120@1x1-out
+   << fully_connected_layer<tan_h>(120, 10); // F6 full, 120-in, 10-out
+```
+
+# Loading Dataset
+Tiny-cnn supports idx format, so all you have to do is calling parse_mnist_images and parse_mnist_labels functions.
+
+```cpp
+// load MNIST dataset
+std::vector<label_t> train_labels, test_labels;
+std::vector<vec_t> train_images, test_images;
+
+parse_mnist_labels("train-labels.idx1-ubyte", &train_labels);
+parse_mnist_images("train-images.idx3-ubyte", &train_images);
+parse_mnist_labels("t10k-labels.idx1-ubyte", &test_labels);
+parse_mnist_images("t10k-images.idx3-ubyte", &test_images);
+```
+
+If you want to use another format for learning nets, see [Data Format](https://github.com/nyanp/tiny-cnn/wiki/Data-Format) page.
+
+# Defining Callback
+It's convenient if we can check recognition rate on test data, training time, and progress for each epoch while training. Tiny-cnn has callback mechanism for this purpose. We can use local variables(network, test-data, etc) in callback by using C++11's lambda.
+
+```cpp
+boost::progress_display disp(train_images.size());
+boost::timer t;
+
+// create callbacks
+auto on_enumerate_epoch = [&](){
+    std::cout << t.elapsed() << "s elapsed." << std::endl;
+    tiny_cnn::result res = nn.test(test_images, test_labels);
+    std::cout << res.num_success << "/" << res.num_total << std::endl;
+    disp.restart(train_images.size());
+    t.restart();
+};
+
+auto on_enumerate_minibatch = [&](){ disp += minibatch_size; };
+```
+
+# Saving/Loading models
+Just use operator << with ostream/istream.
+
+```cpp
+std::ofstream ofs("LeNet-weights");
+ofs << nn;
+
+std::ifstream ifs("LeNet-weights");
+ifs >> nn;
+```
+
+# Putting it all together
+```cpp
+#include <iostream>
+#include <boost/timer.hpp>
+#include <boost/progress.hpp>
+#include "tiny_cnn.h"
+
+using namespace tiny_cnn;
+using namespace tiny_cnn::activation;
+
+void sample1_convnet(void) {
+    // construct LeNet-5 architecture
+    network<mse, adagrad> nn;
+
+    nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // 32x32 in, 5x5 kernel, 1-6 fmaps conv
+       << average_pooling_layer<tan_h>(28, 28, 6, 2) // 28x28 in, 6 fmaps, 2x2 subsampling
+       << convolutional_layer<tan_h>(14, 14, 5, 6, 16) // with connection-table
+       << average_pooling_layer<tan_h>(10, 10, 16, 2)
+       << convolutional_layer<tan_h>(5, 5, 5, 16, 120)
+       << fully_connected_layer<tan_h>(120, 10);
+
+    std::cout << "load models..." << std::endl;
+
+    // load MNIST dataset
+    std::vector<label_t> train_labels, test_labels;
+    std::vector<vec_t> train_images, test_images;
+
+    parse_mnist_labels("train-labels.idx1-ubyte", &train_labels);
+    parse_mnist_images("train-images.idx3-ubyte", &train_images);
+    parse_mnist_labels("t10k-labels.idx1-ubyte", &test_labels);
+    parse_mnist_images("t10k-images.idx3-ubyte", &test_images);
+
+    std::cout << "start learning" << std::endl;
+
+    boost::progress_display disp(train_images.size());
+    boost::timer t;
+    int minibatch_size = 10;
+
+    nn.optimizer().alpha *= std::sqrt(minibatch_size);
+
+    // create callback
+    auto on_enumerate_epoch = [&](){
+        std::cout << t.elapsed() << "s elapsed." << std::endl;
+        tiny_cnn::result res = nn.test(test_images, test_labels);
+        std::cout << res.num_success << "/" << res.num_total << std::endl;
+
+        disp.restart(train_images.size());
+        t.restart();
+    };
+
+    auto on_enumerate_minibatch = [&](){ 
+        disp += minibatch_size; 
+    };
+    
+    // training
+    nn.train(train_images, train_labels, minibatch_size, 20, on_enumerate_minibatch, on_enumerate_epoch);
+
+    std::cout << "end training." << std::endl;
+
+    // test and show results
+    nn.test(test_images, test_labels).print_detail(std::cout);
+
+    // save networks
+    std::ofstream ofs("LeNet-weights");
+    ofs << nn;
+}
+```
