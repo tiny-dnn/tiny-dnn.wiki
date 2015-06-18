@@ -1,4 +1,4 @@
 index
 
 - [Data Format](https://github.com/nyanp/tiny-cnn/wiki/Data-Format)
-- [Example : MNIST learning](https://github.com/nyanp/tiny-cnn/wiki/Example-:-MNIST-learning)
+- [Example : MNIST learning](https://github.com/nyanp/tiny-cnn/wiki/MNIST-Example)
