@@ -226,4 +226,4 @@ This means that the network predict this image as "4", at 95.0808 confidence lev
 
 > Note:
 >
-> Confidence level may differ on your computer, because of lacking portability of float/double serialization. 
+> Confidence level may slightly differ on your computer, because of lacking portability of float/double serialization. 
