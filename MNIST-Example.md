@@ -178,7 +178,7 @@ void recognize(const std::string& dictionary, const std::string& filename) {
         << fully_connected_layer<tan_h>(120, 10);
 
     // load nets
-    ifstream ifs(dictionary.c_str(), ios::in|ios::binary);
+    ifstream ifs(dictionary.c_str());
     ifs >> nn;
     
     // convert imagefile to vec_t
