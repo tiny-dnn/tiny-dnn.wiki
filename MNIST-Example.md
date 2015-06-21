@@ -207,3 +207,17 @@ int main(int argc, char** argv) {
     recognize("LeNet-weights", argv[1]);
 }
 ```
+
+Example image:
+![](4.bmp)
+[https://github.com/nyanp/tiny-cnn/wiki/4.bmp](https://github.com/nyanp/tiny-cnn/wiki/4.bmp)
+
+Compile above code and try to pass 4.bmp, then you can get like:
+
+```
+4,95.0808
+7,14.9226
+9,3.42121
+```
+
+This means that the network predict this image as "4", at 95.0808 confidence level.
