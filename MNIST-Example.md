@@ -130,6 +130,8 @@ void sample1_convnet(void) {
 }
 ```
 
+You'll can get LeNet-Weights binary file after calling sample1_convnet() function. You can also download this file from [here](https://github.com/nyanp/tiny-cnn/wiki/LeNet-Weights).
+
 # Use Learned Nets
 Here is an example of CUI-based OCR tool.
 
