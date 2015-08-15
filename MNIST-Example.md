@@ -175,8 +175,8 @@ void recognize(const std::string& dictionary, const std::string& filename) {
     nn << convolutional_layer<tan_h>(32, 32, 5, 1, 6)
         << average_pooling_layer<tan_h>(28, 28, 6, 2)
         << convolutional_layer<tan_h>(14, 14, 5, 6, 16)
-        << average_pooling_layer<rectified_linear>(10, 10, 16, 2)
-        << convolutional_layer<rectified_linear>(5, 5, 5, 16, 120)
+        << average_pooling_layer<tan_h>(10, 10, 16, 2)
+        << convolutional_layer<tan_h>(5, 5, 5, 16, 120)
         << fully_connected_layer<tan_h>(120, 10);
 
     // load nets
@@ -211,7 +211,9 @@ int main(int argc, char** argv) {
 ```
 
 Example image:
+
 ![](4.bmp)
+
 [https://github.com/nyanp/tiny-cnn/wiki/4.bmp](https://github.com/nyanp/tiny-cnn/wiki/4.bmp)
 
 Compile above code and try to pass 4.bmp, then you can get like:
@@ -223,3 +225,7 @@ Compile above code and try to pass 4.bmp, then you can get like:
 ```
 
 This means that the network predict this image as "4", at 95.0808 confidence level.
+
+> Note:
+>
+> Confidence level may slightly differ on your computer, because of lacking portability of float/double serialization. 
