@@ -139,6 +139,7 @@ Here is an example of CUI-based OCR tool.
 #include <iostream>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/imgcodecs.hpp>
+#include <opencv2/highgui.hpp>
 #include "tiny_cnn.h"
 
 using namespace tiny_cnn;
@@ -150,6 +151,14 @@ template <typename Activation>
 double rescale(double x) {
     Activation a;
     return 100.0 * (x - a.scale().first) / (a.scale().second - a.scale().first);
+}
+
+// convert tiny_cnn::image to cv::Mat and resize
+cv::Mat image2mat(image& img) {
+    cv::Mat ori(img.height(), img.width(), CV_8U, &img.at(0, 0));
+    cv::Mat resized;
+    cv::resize(ori, resized, cv::Size(), 3, 3, cv::INTER_AREA);
+    return resized;
 }
 
 void convert_image(const std::string& imagefilename,
@@ -199,6 +208,17 @@ void recognize(const std::string& dictionary, const std::string& filename) {
 
     for (int i = 0; i < 3; i++)
         cout << scores[i].second << "," << scores[i].first << endl;
+
+    // visualize outputs of each layer
+    for (size_t i = 0; i < nn.depth(); i++) {
+        auto out_img = nn[i]->output_to_image();
+        cv::imshow("layer:" + std::to_string(i), image2mat(out_img));
+    }
+    // visualize filter shape of first convolutional layer
+    auto weight = nn.at<convolutional_layer<tan_h>>(0).weight_to_image();
+    cv::imshow("weights:", image2mat(weight));
+
+    cv::waitKey(0);
 }
 
 int main(int argc, char** argv) {
