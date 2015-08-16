@@ -249,3 +249,15 @@ This means that the network predict this image as "4", at 95.0808 confidence lev
 > Note:
 >
 > Confidence level may slightly differ on your computer, because of lacking portability of float/double serialization. 
+
+You can also see some images like this:
+
+![](weights.bmp)
+![](layer0.bmp)
+![](layer1.bmp)
+![](layer2.bmp)
+![](layer3.bmp)
+![](layer4.bmp)
+![](layer5.bmp)
+
+The first one is learned weight(filter) of first convolutional layer, and others are output values of each layers.
