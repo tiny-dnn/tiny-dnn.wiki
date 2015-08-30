@@ -1,10 +1,10 @@
 - [construct network](#construct-network)
 - [access layer properties](#access-layer-properties)
-- [access weight/bias vector for each layer](#access-weight/bias-vector-for-each-layer)
+- [access weight vector for each layer](#access-weight-vector-for-each-layer)
 - [train network](#train-network)
 - [visualize each layer activations](#visualize-each-layer-activations)
 - [visualize convolution kernels](#visualize-convolution-kernels)
-- [save/load](#save/load)
+- [save and load network](#save-and-load-network)
 - [load dataset](#load-dataset)
 - [handle error](#handle-error)
 
@@ -73,7 +73,7 @@ output:10(10x1x1)
 num of parameters:11770
 ```
 
-### access weight/bias vector for each layer
+### access weight vector for each layer
 ```cpp
 ...
 vec_t& weight = nn[i]->weight();
@@ -126,7 +126,10 @@ image img = nn.at<convolutional_layer<tan_h>>(0).weight_to_image();
 img.write("kernel0.bmp");
 ```
 
-### save/load
+### save and load network
+Simply use operator << and >> to save/load network weights.
+
+
 save
 ```cpp
 network<cross_entropy, RMSprop> nn;
