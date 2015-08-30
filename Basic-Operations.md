@@ -4,8 +4,8 @@ You can construct networks by chaining "<<" operator from top(input) to bottom(o
 ...
 // input: 32x32x1 (1024 dimensions)  output: 10
 network<mse, adagrad> net;
-net << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // 32x32in, conv5x5, 1-6 f-maps
-    << average_pooling_layer<tan_h>(28, 28, 6, 2) // 28x28in, 6 f-maps, pool2x2
+net << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // 32x32in, conv5x5
+    << average_pooling_layer<tan_h>(28, 28, 6, 2) // 28x28in, pool2x2
     << fully_connected_layer<tan_h>(14 * 14 * 6, 120)
     << fully_connected_layer<identity>(120, 10);
 ```
@@ -37,10 +37,10 @@ nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
     << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
 
 for (int i = 0; i < nn.depth(); i++) {
-    cout << "#layer:" << i << endl;
-    cout << "layer type:" << nn[i]->layer_type() << endl;
-    cout << "input:" << nn[i]->in_size() << "(" << nn[i]->in_shape() << ")" << endl;
-    cout << "output:" << nn[i]->out_size() << "(" << nn[i]->out_shape() << ")" << endl;
+    cout << "#layer:" << i << "\n";
+    cout << "layer type:" << nn[i]->layer_type() << "\n";
+    cout << "input:" << nn[i]->in_size() << "(" << nn[i]->in_shape() << ")\n";
+    cout << "output:" << nn[i]->out_size() << "(" << nn[i]->out_shape() << ")\n";
 }
 ```
 
