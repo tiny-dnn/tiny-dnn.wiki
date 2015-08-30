@@ -1,3 +1,13 @@
+- [construct network](#construct-network)
+- [access layer properties](#access-layer-properties)
+- [access weight/bias vector for each layer](#access-weight/bias-vector-for-each-layer)
+- [train network](#train-network)
+- [visualize each layer activations](#visualize-each-layer-activations)
+- [visualize convolution kernels](#visualize-convolution-kernels)
+- [save/load](#save/load)
+- [load dataset](#load-dataset)
+- [handle error](#handle-error)
+
 ### construct network
 You can construct networks by chaining "<<" operator from top(input) to bottom(output).
 ```cpp
@@ -70,7 +80,7 @@ vec_t& weight = nn[i]->weight();
 vec_t& bias = nn[i]->bias();
 ```
 
-### training
+### train network
 without callback
 ```
 ...
@@ -116,7 +126,7 @@ image img = nn.at<convolutional_layer<tan_h>>(0).weight_to_image();
 img.write("kernel0.bmp");
 ```
 
-### save/load nets
+### save/load
 save
 ```cpp
 network<cross_entropy, RMSprop> nn;
@@ -142,7 +152,7 @@ input >> nn;
 ```
 *tiny_cnn saves only weights/biases array, not network structure itself*. So you must construct network(same as training time) before loading.
 
-### loading dataset
+### load dataset
 from MNIST idx format
 ```cpp
 vector<vec_t> images;
@@ -158,9 +168,7 @@ vector<label_t> labels;
 parse_cifar10("data_batch1.bin", &images, &labels, -1.0, 1.0, 0, 0); 
 ```
 
-
-
-### error handling
+### handle error
 tiny_cnn throws tiny_cnn::nn_error types in run-time. You can see detail error message by nn_error::what() funtion.
 
 ```cpp
