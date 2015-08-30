@@ -24,10 +24,14 @@ std::vector<label_t> train_labels, test_labels;
 std::vector<vec_t> train_images, test_images;
 
 parse_mnist_labels("train-labels.idx1-ubyte", &train_labels);
-parse_mnist_images("train-images.idx3-ubyte", &train_images);
+parse_mnist_images("train-images.idx3-ubyte", &train_images, -1.0, 1.0, 2, 2););
 parse_mnist_labels("t10k-labels.idx1-ubyte", &test_labels);
-parse_mnist_images("t10k-images.idx3-ubyte", &test_images);
+parse_mnist_images("t10k-images.idx3-ubyte", &test_images, -1.0, 1.0, 2, 2););
 ```
+
+>Note:
+>Original MNIST images are 28x28 centered, [0,255]value.
+>This code rescale values [0,255] to [-1.0,1.0], and add 2px borders (so each image is 32x32).
 
 If you want to use another format for learning nets, see [Data Format](https://github.com/nyanp/tiny-cnn/wiki/Data-Format) page.
 
@@ -129,6 +133,9 @@ void sample1_convnet(void) {
     ofs << nn;
 }
 ```
+
+>Note:
+>Each image has 32x32 values, so dimension of first layer must be equal to 1024.
 
 You'll can get LeNet-Weights binary file after calling sample1_convnet() function. You can also download this file from [here](https://www.dropbox.com/s/mixgjhdi65jm7dl/LeNet-weights?dl=1).
 
