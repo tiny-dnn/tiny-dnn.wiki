@@ -1,0 +1,173 @@
+### construct network
+You can construct networks by chaining "<<" operator from top(input) to bottom(output).
+```cpp
+...
+// input: 32x32x1 (1024 dimensions)  output: 10
+network<mse, adagrad> net;
+net << convolutional_layer<tan_h>(32, 32, 5, 1, 6) // 32x32in, conv5x5, 1-6 f-maps
+    << average_pooling_layer<tan_h>(28, 28, 6, 2) // 28x28in, 6 f-maps, pool2x2
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 120)
+    << fully_connected_layer<identity>(120, 10);
+```
+
+```cpp
+...
+// input: 32x32x3 (3072 dimensions)  output: 40
+network<cross_entropy, RMSprop> net;
+net << convolutional_layer<relu>(32, 32, 5, 3, 9)
+    << average_pooling_layer<relu>(28, 28, 9, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 9, 120)
+    << fully_connected_layer<softmax>(120, 40);
+```
+
+If your network is simple mlp(multi-layer perceptron), you can also use make_mlp function.
+```cpp
+...
+auto mynet = make_mlp<mse, gradient_descent, tan_h>({ 32 * 32, 300, 10 });
+```
+### access layer properties
+You can access each layer by operator[] after construction.
+
+```cpp
+...
+network<cross_entropy, RMSprop> nn;
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
+    << max_pooling_layer<tan_h>(28, 28, 6, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
+
+for (int i = 0; i < nn.depth(); i++) {
+    cout << "#layer:" << i << endl;
+    cout << "layer type:" << nn[i]->layer_type() << endl;
+    cout << "input:" << nn[i]->in_size() << "(" << nn[i]->in_shape() << ")" << endl;
+    cout << "output:" << nn[i]->out_size() << "(" << nn[i]->out_shape() << ")" << endl;
+}
+```
+
+output:
+```shell
+#layer:0
+layer type:conv
+input:3072(32x32x3)
+output:4704(28x28x6)
+num of parameters:456
+#layer:1
+layer type:max-pool
+input:4704(28x28x6)
+output:1176(14x14x6)
+num of parameters:0
+#layer:2
+layer type:fully-connected
+input:1176(1176x1x1)
+output:10(10x1x1)
+num of parameters:11770
+```
+
+### access weight/bias vector for each layer
+```cpp
+...
+vec_t& weight = nn[i]->weight();
+vec_t& bias = nn[i]->bias();
+```
+
+### training
+without callback
+```
+...
+// minibatch=50, epoch=20
+nn.train(train_images, train_labels, 50, 20);
+```
+
+with callback
+```
+...
+// test&save for each epoch
+int epoch = 0;
+nn.train(train_images, train_labels, 50, 20, [](){},
+         [&](){
+           result res = nn.test(test_images, test_labels);
+           cout << res.num_success << "/" << res.num_total << endl;
+           ofstream ofs (("epoch_"+to_string(epoch++)).c_str());
+           ofs << nn;
+         });
+```
+
+### visualize each layer activations
+```cpp
+network<cross_entropy, RMSprop> nn;
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
+    << max_pooling_layer<tan_h>(28, 28, 6, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
+...
+image img = nn[0]->output_to_image(); // visualize activations of recent input
+img.write("layer0.bmp");
+```
+
+### visualize convolution kernels
+```cpp
+network<cross_entropy, RMSprop> nn;
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
+    << max_pooling_layer<tan_h>(28, 28, 6, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
+...
+image img = nn.at<convolutional_layer<tan_h>>(0).weight_to_image();
+img.write("kernel0.bmp");
+```
+
+### save/load nets
+save
+```cpp
+network<cross_entropy, RMSprop> nn;
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
+    << max_pooling_layer<tan_h>(28, 28, 6, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
+...
+std::ofstream output("nets.txt");
+output << nn;
+```
+
+load
+```cpp
+network<cross_entropy, RMSprop> nn;
+
+nn << convolutional_layer<tan_h>(32, 32, 5, 3, 6)
+    << max_pooling_layer<tan_h>(28, 28, 6, 2)
+    << fully_connected_layer<tan_h>(14 * 14 * 6, 10);
+...
+std::ifstream input("nets.txt");
+input >> nn;
+```
+*tiny_cnn saves only weights/biases array, not network structure itself*. So you must construct network(same as training time) before loading.
+
+### loading dataset
+from MNIST idx format
+```cpp
+vector<vec_t> images;
+vector<label_t> labels;
+parse_mnist_images("train-images.idx3-ubyte", &images, -1.0, 1.0, 2, 2);
+parse_mnist_labels("train-labels.idx1-ubyte", &labels);
+```
+
+from cifar-10 binary format
+```cpp
+vector<vec_t> images;
+vector<label_t> labels;
+parse_cifar10("data_batch1.bin", &images, &labels, -1.0, 1.0, 0, 0); 
+```
+
+
+
+### error handling
+tiny_cnn throws tiny_cnn::nn_error types in run-time. You can see detail error message by nn_error::what() funtion.
+
+```cpp
+try {
+   network<cross_entropy, RMSprop> nn;
+   ...
+} catch (const nn_error& e) {
+   cout << e.what();
+}
+```
