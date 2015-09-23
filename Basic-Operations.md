@@ -6,6 +6,7 @@
 - [visualize convolution kernels](#visualize-convolution-kernels)
 - [save and load network](#save-and-load-network)
 - [load dataset](#load-dataset)
+- [change weight initialization](#change-weight-initialization)
 - [handle error](#handle-error)
 
 ### construct network
@@ -171,6 +172,27 @@ vector<label_t> labels;
 parse_cifar10("data_batch1.bin", &images, &labels, -1.0, 1.0, 0, 0); 
 ```
 
+### change weight initialization
+In neural network training, initial value of weight/bias can affect training speed and accuracy. In tiny-cnn, the weight is appropriately scaled by xavier algorithm[1](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and the bias is filled with 0.
+
+To change initialization method and scaling factor, use weight_init() and bias_init() function of network and layer class.
+
+- xavier ... automatic scaling using sqrt(scale / (fan-in + fan-out))
+- lecun ... automatic scaling using scale / sqrt(fan-in)
+- constant ... fill constant value
+
+```cpp
+int num_units [] = { 100, 400, 100 };
+auto nn = make_mlp<mse, gradient_descent, tan_h>(num_units, num_units + 3);
+
+// change all layers at once
+nn.weight_init(weight_init::lecun());
+nn.bias_init(weight_init::xavier(2.0));
+
+// change specific layer
+nn[0]->weight_init(weight_init::xavier(4.0));
+nn[0]->bias_init(weight_init::constant(1.0));
+```
 ### handle error
 tiny_cnn throws tiny_cnn::nn_error types in run-time. You can see detail error message by nn_error::what() funtion.
 
