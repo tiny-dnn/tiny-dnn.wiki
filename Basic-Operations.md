@@ -10,7 +10,7 @@
 - [handle error](#handle-error)
 
 ### construct network
-You can construct networks by chaining "<<" operator from top(input) to bottom(output).
+You can construct networks by chaining ```operator <<``` from top(input) to bottom(output).
 ```cpp
 ...
 // input: 32x32x1 (1024 dimensions)  output: 10
@@ -31,7 +31,7 @@ net << convolutional_layer<relu>(32, 32, 5, 3, 9)
     << fully_connected_layer<softmax>(120, 40);
 ```
 
-If your network is simple mlp(multi-layer perceptron), you can also use make_mlp function.
+If your network is simple mlp(multi-layer perceptron), you can also use ```make_mlp``` function.
 ```cpp
 ...
 auto mynet = make_mlp<mse, gradient_descent, tan_h>({ 32 * 32, 300, 10 });
@@ -175,7 +175,7 @@ parse_cifar10("data_batch1.bin", &images, &labels, -1.0, 1.0, 0, 0);
 ### change weight initialization
 In neural network training, initial value of weight/bias can affect training speed and accuracy. In tiny-cnn, the weight is appropriately scaled by xavier algorithm[1](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and the bias is filled with 0.
 
-To change initialization method and scaling factor, use weight_init() and bias_init() function of network and layer class.
+To change initialization method and scaling factor, use ```weight_init()``` and ```bias_init()``` function of network and layer class.
 
 - xavier ... automatic scaling using sqrt(scale / (fan-in + fan-out))
 - lecun ... automatic scaling using scale / sqrt(fan-in)
@@ -194,7 +194,7 @@ nn[0]->weight_init(weight_init::xavier(4.0));
 nn[0]->bias_init(weight_init::constant(1.0));
 ```
 ### handle error
-tiny_cnn throws tiny_cnn::nn_error types in run-time. You can see detail error message by nn_error::what() funtion.
+tiny_cnn throws ```tiny_cnn::nn_error``` types in run-time. You can see detail error message by ```nn_error::what()``` funtion.
 
 ```cpp
 try {
