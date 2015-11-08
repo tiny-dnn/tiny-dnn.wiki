@@ -24,9 +24,9 @@ std::vector<label_t> train_labels, test_labels;
 std::vector<vec_t> train_images, test_images;
 
 parse_mnist_labels("train-labels.idx1-ubyte", &train_labels);
-parse_mnist_images("train-images.idx3-ubyte", &train_images, -1.0, 1.0, 2, 2););
+parse_mnist_images("train-images.idx3-ubyte", &train_images, -1.0, 1.0, 2, 2);
 parse_mnist_labels("t10k-labels.idx1-ubyte", &test_labels);
-parse_mnist_images("t10k-images.idx3-ubyte", &test_images, -1.0, 1.0, 2, 2););
+parse_mnist_images("t10k-images.idx3-ubyte", &test_images, -1.0, 1.0, 2, 2);
 ```
 
 >Note:
@@ -92,9 +92,9 @@ void sample1_convnet(void) {
     std::vector<vec_t> train_images, test_images;
 
     parse_mnist_labels("train-labels.idx1-ubyte", &train_labels);
-    parse_mnist_images("train-images.idx3-ubyte", &train_images);
+    parse_mnist_images("train-images.idx3-ubyte", &train_images, -1.0, 1.0, 2, 2);
     parse_mnist_labels("t10k-labels.idx1-ubyte", &test_labels);
-    parse_mnist_images("t10k-images.idx3-ubyte", &test_images);
+    parse_mnist_images("t10k-images.idx3-ubyte", &test_images, -1.0, 1.0, 2, 2);
 
     std::cout << "start learning" << std::endl;
 
