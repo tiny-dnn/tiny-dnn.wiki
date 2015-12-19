@@ -161,6 +161,7 @@ double rescale(double x) {
 }
 
 // convert tiny_cnn::image to cv::Mat and resize
+template <typename image>
 cv::Mat image2mat(image& img) {
     cv::Mat ori(img.height(), img.width(), CV_8U, &img.at(0, 0));
     cv::Mat resized;
