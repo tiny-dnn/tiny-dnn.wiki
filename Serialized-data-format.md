@@ -1,0 +1,2 @@
+- tiny-cnn saves networks weights in plain text format
+- all weights of layers are concatnated from input to output and printed as array of double
