@@ -1,5 +1,8 @@
-index
-
+### User Reference
 - [Basic Operations](https://github.com/nyanp/tiny-cnn/wiki/Basic-Operations)
 - [Data Format](https://github.com/nyanp/tiny-cnn/wiki/Data-Format)
-- [Example : MNIST learning](https://github.com/nyanp/tiny-cnn/wiki/MNIST-Example)
+- [Example : MNIST learning](https://github.com/nyanp/tiny-cnn/tree/master/examples/mnist)
+- [Example : Import Caffe Model to tiny-cnn](https://github.com/nyanp/tiny-cnn/tree/master/examples/caffe_converter)
+
+### Developer Reference
+- [Implementation Guides](https://github.com/nyanp/tiny-cnn/wiki/Implementation-Guides)
