@@ -34,7 +34,7 @@ void saveCNNWeights(const char *filename, tiny_cnn::network<T> &_net) const
 ```
 
 To load weights and biases: 
-```
+```c++
 template<typename T>
 void CNNFaceRecognizer::load(const char *filename, tiny_cnn::network<T> &_net)
 {
@@ -55,7 +55,7 @@ void CNNFaceRecognizer::load(const char *filename, tiny_cnn::network<T> &_net)
     }
     fs.release();
     } else {
-        V_Error(Error::StsError, "File can't be opened for reading!");
+        CV_Error(Error::StsError, "File can't be opened for reading!");
     }
 }
 ```
