@@ -1,7 +1,7 @@
 - tiny-cnn saves networks weights in plain text format
 - all weights of layers are concatnated from input to output and printed as array of double
 
-Opencv expansion
+**Opencv expansion (tiny-dnn version >= 0.1.1)**
 
 If you use tiny-cnn with Opencv than another serialization way existed. To save and load network weights we can use [cv::FileStorage](http://docs.opencv.org/2.4/modules/core/doc/xml_yaml_persistence.html). This approach makes possible to save network weights (and, if you add some code, all meta information about network architecture and layers) in *.xml or *.yml files.
 
