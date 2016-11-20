@@ -14,7 +14,7 @@
 ```
 32bit : cmake -G "Visual Studio 14 2015" -DBUILD_EXAMPLES=ON .
 64bit : cmake -G "Visual Studio 14 2015 Win64" -DBUILD_EXAMPLES=ON .
+(Don't forget to delete `CMakeCache.txt` prior to running the command.)
 ```
-* (Don't forget to delete `CMakeCache.txt` prior to running the command.)
 * Open `tiny_dnn.sln` file with Visual Studio.
 * Build Solution (F7)
