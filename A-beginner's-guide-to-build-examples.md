@@ -1,5 +1,5 @@
 # Setup
-## gcc/clang on Linux/Mac/Cygwin/MinGW
+## gcc/clang on Linux/Mac/Cygwin/MinGW/etc..
 * `git clone https://github.com/tiny-dnn/tiny-dnn.git`
 * `cd tiny-dnn`
 * `cmake -DBUILD_EXAMPLES=ON .`
