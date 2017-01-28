@@ -1,3 +1,7 @@
+## Video Presentations
+- [Deep Learning in C++: Comparing tiny-dnn, Caffe, Dynet and other libraries with 1D data](https://www.youtube.com/watch?v=6flxcxogxbY)
+
+## Feature Comparison
 
 |  | <sub>Prerequisites</sub> | <sub>Modeling</sub> | <sub>Training</sub> | <sub>Execution</sub> | <sub>GPU Support</sub> | <sub>Installing</sub> | <sub>Windows Support</sub> | <sub>Pre-Trained Model</sub> |
 |------------|-----------------------------------------------------------------------------|---------------------------|---------------------------|----------------------------|-------------|-------------|-----------------|--------------------------|
