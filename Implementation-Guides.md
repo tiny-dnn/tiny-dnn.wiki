@@ -18,4 +18,4 @@ If some enhancement (gpu supporting, importing other dl library's model, reading
 - throw ```nn_error``` or subclass of ```nn_error``` in error
 - don't catch any exceptions in tiny-cnn for the sake of exception disabled environment
     - see discussion in #92 for detail
-- use 4 spaces instead of tabs
+- use 2 spaces instead of tabs
