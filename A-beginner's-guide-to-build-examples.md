@@ -11,10 +11,17 @@
 * Start Command Prompt window (cmd.exe).
 * Set current directory to the root of the project folder.
 * Generate projects with below command.
-```
-32bit : cmake -G "Visual Studio 14 2015" -DBUILD_EXAMPLES=ON .
-64bit : cmake -G "Visual Studio 14 2015 Win64" -DBUILD_EXAMPLES=ON .
 (Don't forget to delete `CMakeCache.txt` prior to running the command.)
 ```
+Visual Studio 2015
+32bit : cmake -G "Visual Studio 14 2015" -DBUILD_EXAMPLES=ON .
+64bit : cmake -G "Visual Studio 14 2015 Win64" -DBUILD_EXAMPLES=ON .
+
+Visual Studio 2017
+32bit : cmake -G "Visual Studio 15 2017" -DBUILD_EXAMPLES=ON .
+64bit : cmake -G "Visual Studio 15 2017 Win64" -DBUILD_EXAMPLES=ON .
+```
+
+
 * Open `tiny_dnn.sln` file with Visual Studio.
 * Build Solution (F7)
