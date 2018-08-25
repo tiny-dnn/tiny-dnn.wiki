@@ -1,1 +1,1 @@
-You can use [this script](https://github.com/nodejs/node/blob/master/tools/update-authors.sh) to update [AUTHORS file](https://github.com/tiny-dnn/tiny-dnn/blob/master/AUTHORS).
+To update [AUTHORS file](https://github.com/tiny-dnn/tiny-dnn/blob/master/AUTHORS), you can use [this script](https://github.com/nodejs/node/blob/master/tools/update-authors.sh) mentioned in [here](https://github.com/tiny-dnn/tiny-dnn/issues/228#issuecomment-233293328).
