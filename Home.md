@@ -8,3 +8,4 @@
 
 ### Developer Reference
 - [Implementation Guides](https://github.com/nyanp/tiny-cnn/wiki/Implementation-Guides)
+- [How to update AUTHORS file](https://github.com/nyanp/tiny-cnn/wiki/How-to-update-AUTHORS-file)
