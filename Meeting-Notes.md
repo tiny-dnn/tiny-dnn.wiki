@@ -12,6 +12,6 @@ Sometimes:
 * Meets every two Thursdays at 3pm Central European Time (CET) via BlueJeans.
 
 ### Notes
-* 2018
+* [2018](https://github.com/tiny-dnn/tiny-dnn/wiki/2018)
 
 Note template: [Template](https://github.com/tiny-dnn/tiny-dnn/wiki/Template)
