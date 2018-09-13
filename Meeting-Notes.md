@@ -14,4 +14,4 @@ Sometimes:
 ### Notes
 * 2018
 
-Note template: Template
+Note template: [Template](https://github.com/tiny-dnn/tiny-dnn/wiki/Template)
